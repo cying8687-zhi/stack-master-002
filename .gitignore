@@ -1,0 +1,26 @@
+# Dependencies and generated output
+node_modules/
+dist/
+build/
+
+# Local backups and archives
+backups/
+*.zip
+*.7z
+*.tar
+*.tar.gz
+
+# Local development files
+.env
+.env.*
+*.log
+*.tmp
+*.temp
+.DS_Store
+Thumbs.db
+
+# Editor and OS metadata
+.vscode/
+.idea/
+*.swp
+*.swo

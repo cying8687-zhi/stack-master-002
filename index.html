@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#101827" />
+    <title>STACK MASTER</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="game-card" aria-label="STACK MASTER">
+        <header class="topbar">
+          <button class="brand" id="homeButton" type="button" aria-label="Home">STACK<span>MASTER</span></button>
+          <div class="header-actions">
+            <button class="icon-button" id="soundButton" type="button" aria-label="Music">♪</button>
+            <button class="icon-button" id="effectsButton" type="button" aria-label="Sound effects">SFX</button>
+            <label class="volume-control music-volume" for="musicVolume"><span data-i18n="musicVolume">MUSIC</span><input id="musicVolume" type="range" min="0" max="1" step="0.05" value="0.32" aria-label="Music volume" /></label>
+            <label class="volume-control" for="effectsVolume"><span data-i18n="volume">SFX</span><input id="effectsVolume" type="range" min="0" max="1" step="0.05" value="0.55" aria-label="Sound effects volume" /></label>
+            <button class="icon-button pause-button" id="pauseButton" type="button" aria-label="Pause"><span>Ⅱ</span><kbd>P</kbd></button>
+            <button class="language-button" id="languageButton" type="button">中 / EN</button>
+          </div>
+        </header>
+
+        <section class="menu-screen" id="menuScreen">
+          <div class="menu-copy">
+            <p class="eyebrow" data-i18n="eyebrow">PRECISION ARCADE</p>
+            <h1>STACK<br /><span>MASTER</span></h1>
+            <p class="tagline" data-i18n="tagline">对准 · 堆叠 · 突破极限</p>
+          </div>
+          <div class="mode-list">
+            <button class="mode-card primary" id="classicButton" type="button">
+              <span class="mode-icon">▥</span><span><strong data-i18n="classic">经典模式</strong><small data-i18n="classicHint">无限堆叠，挑战你的最高分</small></span><span class="arrow">→</span>
+            </button>
+            <div class="mode-card disabled"><span class="mode-icon">◈</span><span><strong data-i18n="levels">关卡模式</strong><small data-i18n="comingSoon">COMING SOON</small></span></div>
+            <div class="mode-card disabled"><span class="mode-icon">✦</span><span><strong data-i18n="daily">每日挑战</strong><small data-i18n="comingSoon">COMING SOON</small></span></div>
+          </div>
+          <div class="stats-preview">
+            <div><span data-i18n="bestScore">最高分</span><b id="menuBestScore">0</b></div>
+            <div><span data-i18n="bestHeight">最高层数</span><b id="menuBestHeight">0</b></div>
+          </div>
+          <p class="hint" data-i18n="menuHint">点击经典模式开始 · 空格键落块</p>
+        </section>
+
+        <section class="game-screen hidden" id="gameScreen">
+          <div class="scoreboard">
+            <div><span data-i18n="score">分数</span><strong id="scoreValue">0</strong></div>
+            <div><span data-i18n="height">层数</span><strong id="heightValue">0</strong></div>
+            <div><span data-i18n="perfects">Perfect</span><strong id="perfectValue">0</strong></div>
+            <div><span data-i18n="combo">Combo</span><strong id="comboValue">0</strong></div>
+          </div>
+          <div class="combo-panel" id="comboPanel" aria-live="polite">
+            <div class="combo-copy"><strong id="comboFeedback"></strong><span id="comboHint"></span></div>
+            <div class="combo-meter" id="comboMeter" aria-label="Perfect combo progress"><span></span><span></span><span></span><span></span><span></span></div>
+          </div>
+          <button class="floating-pause" id="floatingPauseButton" type="button" aria-label="Pause">Ⅱ</button>
+          <div class="canvas-wrap" id="canvasWrap">
+            <canvas id="gameCanvas" aria-label="Stacking game"></canvas>
+            <div class="feedback" id="feedback" aria-live="polite"></div>
+            <div class="pause-overlay hidden" id="pauseOverlay"><div class="pause-card"><span class="pause-symbol">Ⅱ</span><h2 data-i18n="paused">已暂停</h2><p class="pause-shortcuts"><span data-i18n="pauseResumeHint">P = RESUME</span><span data-i18n="pauseEscHint">ESC = PAUSE</span></p><div class="pause-actions"><button class="action-button" id="resumeButton" type="button" data-i18n="resume">继续游戏</button><button class="secondary-button" id="pauseRestartButton" type="button" data-i18n="restart">重新开始</button><button class="text-button" id="pauseHomeButton" type="button" data-i18n="backHome">返回主页</button></div></div></div>
+          </div>
+          <button class="drop-button" id="dropButton" type="button"><span>↓</span><span data-i18n="drop">点击落块</span></button>
+          <p class="control-hint" data-i18n="controlHint">点击游戏区域或按空格键</p>
+          <p class="keyboard-hint" data-i18n="keyboardHint">P = PAUSE · ESC = PAUSE</p>
+        </section>
+
+        <section class="result-screen hidden" id="resultScreen">
+          <p class="eyebrow" data-i18n="gameOver">GAME OVER</p>
+          <h2 data-i18n="stackEnded">堆叠终止</h2>
+          <div class="final-score"><span data-i18n="finalScore">本局分数</span><strong id="finalScore">0</strong></div>
+          <div class="result-grid"><div><span data-i18n="height">层数</span><b id="finalHeight">0</b></div><div><span data-i18n="perfects">Perfect</span><b id="finalPerfect">0</b></div><div><span data-i18n="bestScore">历史最高</span><b id="finalBest">0</b></div></div>
+          <p class="new-record hidden" id="newRecord" data-i18n="newRecord">NEW RECORD!</p>
+          <button class="action-button" id="retryButton" type="button" data-i18n="playAgain">再玩一次</button>
+          <button class="text-button" id="resultHomeButton" type="button" data-i18n="backHome">返回主页</button>
+        </section>
+      </section>
+      <footer><span>TINYPLAYSTUDIO</span><span>002 / STACK MASTER</span></footer>
+    </main>
+    <script src="game.js"></script>
+  </body>
+</html>
